@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // On GitHub Pages the app lives under https://<user>.github.io/<repo>/.
-// The deploy workflow sets BASE_PATH=/<repo>/ automatically. Locally it is "/".
+// GitHub Actions sets BASE_PATH=/<repo>/ automatically; Render (render.yaml) and local dev use "/".
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({

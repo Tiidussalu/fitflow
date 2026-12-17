@@ -68,9 +68,33 @@ The workflow sets the right sub-path automatically from the repository name.
 If you rename the repo, it still works. A repo named `<username>.github.io` is served from `/`.
 You don't need a domain.
 
+## 2b. Or deploy for free on Render
+
+The repo includes a **Render Blueprint** (`render.yaml`) for a free **Static Site**. There's no server and no database,
+and it's served from the domain root.
+
+1. Sign up at https://render.com with your GitHub account. It's free, and static sites need no credit card.
+2. **New → Blueprint**. Connect GitHub if asked, then pick the `fitflow` repository. Render reads `render.yaml`.
+3. Click **Apply**. Render runs `npm ci && npm run build` with Node 22 and `BASE_PATH=/`, then publishes `dist/`.
+4. Your app is live at **`https://fitflow-xxxx.onrender.com`**. The exact URL is shown on the service page.
+
+Alternative without the Blueprint: **New → Static Site** → pick the repo, then set
+- Build Command: `npm ci && npm run build`
+- Publish Directory: `dist`
+- Environment: `NODE_VERSION=22`, `BASE_PATH=/`
+
+What `render.yaml` configures:
+- `sw.js`, `index.html` and the manifest are sent with `no-cache`, so installed iPhones pick up updates quickly.
+- The hashed `/assets/*` files are cached forever.
+- Basic security headers.
+- A single-page-app fallback to `index.html`.
+
+Every push to `main` redeploys automatically. Render and GitHub Pages can both run at the same time,
+but each URL is a **separate install with separate data** on the phone, so pick one URL to install from.
+
 ## 3. Open it on iPhone
 
-Open **Safari** on the iPhone and go to `https://<your-username>.github.io/fitflow/`.
+Open **Safari** on the iPhone and go to `https://<your-username>.github.io/fitflow/` (or your `onrender.com` URL).
 Use Safari: on iOS, only Safari can add a web app to the Home Screen with full offline support.
 
 ## 4. Install: Safari → Share → Add to Home Screen
